@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Holley</title>
+<meta name="claude:search" content="Personal resume website for a field service technician moving into project management. Visitors read project highlights, AI and automation work, skills grouped by area and a career timeline, download a PDF resume, or send a message through a contact form. Styled like parking signage, with an illustrated parking gate, pay kiosk and license plate camera at dusk. Also called a portfolio site or online CV.">
+<meta name="description" content="Samuel Holley: field service technician in Houston, TX, commissioning parking and access control systems across Texas, Oklahoma and Louisiana, and training toward project management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14181c);--ink:light-dark(#14181c,#eef2f6);--soft:light-dark(#4a5560,#a9b4bf);
+--blue:#0a46a8;--blue-deep:#062c6b;--red:#e2232b;--line:light-dark(#dde3ea,#2a3138);--card:light-dark(#f3f6fa,#1b2127);--tint:light-dark(#e8eff9,#172131)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Overpass,"Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900;margin-bottom:10px}
+h3{font-size:21px;font-weight:800;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);font-size:18px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:6px;font:800 16px Overpass,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--blue-deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:900 19px Overpass,sans-serif;text-decoration:none}
+.brand b{display:grid;place-items:center;width:32px;height:32px;border-radius:5px;background:#fff;color:var(--blue);font-size:22px}
+nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9;padding-block:10px}
+nav .links a:hover{opacity:1;text-decoration:underline}
+@media(max-width:700px){nav .links{display:none}}
+
+/* hero */
+.hero{background:linear-gradient(var(--blue-deep),var(--blue));color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,6.5vw,76px);font-weight:900;margin-bottom:14px}
+.role{font:800 clamp(19px,2.2vw,24px)/1.25 Overpass,sans-serif;margin-bottom:16px}
+.hero p{font-size:18px;opacity:.92}
+.where{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+.where span{border:1.5px solid rgba(255,255,255,.55);border-radius:4px;padding:3px 10px;font:600 14px Inter,sans-serif}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;height:auto;display:block;border-radius:10px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1}}
+
+/* figures */
+.figs{background:var(--tint)}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.fig b{display:block;font:900 clamp(26px,3vw,34px)/1.1 Overpass,sans-serif;color:var(--blue)}
+:root[data-theme=dark] .fig b{color:#7fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fig b{color:#7fb0ff}}
+.fig span{color:var(--soft);font-size:15px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.card .tag{font:800 13px Overpass,sans-serif;color:var(--red);margin-bottom:8px}
+@media(min-width:800px){.card.wide{grid-column:span 2}}
+.card ul{margin:4px 0 14px;padding-left:20px}
+.card li{margin-bottom:6px}
+.tools{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tools span,.chips span{font-size:13.5px;border-radius:4px;padding:3px 9px;background:var(--bg);border:1px solid var(--line)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px 40px;margin-top:28px}
+.skill h3{display:flex;align-items:center;gap:10px}
+.skill h3 i{width:14px;height:14px;border-radius:3px;background:var(--red);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);font-size:14.5px;padding:5px 11px}
+
+/* timeline */
+.tl{margin-top:30px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:18px;margin:0}
+.row small{color:var(--soft);font-size:14px;display:block}
+.track{position:relative;height:14px;background:var(--card);border-radius:7px;margin:6px 0 8px}
+.track i{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--blue)}
+.row.now .track i{background:var(--red)}
+.row p{font-size:15px;color:var(--soft);margin:0}
+.years{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin:10px 0 0 calc(min(260px,30%) + 24px)}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.years{margin-left:0}}
+
+/* edu */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:24px}
+
+/* contact */
+.contact{background:var(--blue-deep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px)}
+.contact .lede{color:rgba(255,255,255,.8)}
+.direct{display:grid;gap:12px;margin-top:8px}
+.direct a{display:flex;align-items:center;gap:12px;font:800 18px Overpass,sans-serif;text-decoration:none;min-height:44px}
+.direct a span{display:grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#fff;color:var(--blue-deep);font-size:15px;flex:none}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea{font:16px Inter,sans-serif;padding:12px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;width:100%}
+textarea{min-height:140px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+#status{min-height:24px;font-weight:600}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:#0a0d10;color:#a9b4bf;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <a class="brand" href="#top"><b>P</b>Samuel Holley</a>
+  <div class="links"><a href="#work">Work</a><a href="#ai">AI work</a><a href="#skills">Skills</a><a href="#path">Path</a><a href="#contact">Contact</a></div>
+  <a class="btn red" href="/Samuel-Holley-Resume.pdf" download>Resume PDF</a>
+ </div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Samuel Holley</h1>
+   <div class="role">Field service technician · training toward project management · building AI automation</div>
+   <p>I take parking and access control systems from blueprints and wiring diagrams to a working site and a signed-off customer handoff, across a three-state territory. Behind that is a background in IT service management, team leadership and the US Army. On my own time I build AI automation and web apps, from an AI text-back product for HVAC shops to tools my field team uses every day.</p>
+   <div class="where"><span>Houston, TX</span><span>Territory: TX · OK · LA</span><span>US Army veteran</span></div>
+   <div class="cta"><a class="btn red" href="#contact">Get in touch</a><a class="btn ghost" href="#work">See my work</a></div>
+  </div>
+
+  <svg viewBox="0 0 640 440" role="img" aria-labelledby="art-t">
+   <title id="art-t">A parking entry lane at dusk: pay kiosk, raised red and white gate arm, license plate camera and a blue P sign, with a city skyline behind</title>
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2f6e"/><stop offset="1" stop-color="#ff9a6b"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3138"/><stop offset="1" stop-color="#181c21"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe3ff"/><stop offset="1" stop-color="#3a8fd9"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9edf2"/><stop offset="1" stop-color="#aab4bf"/></linearGradient>
+    <pattern id="stripe" width="40" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#e2232b"/><rect x="20" width="20" height="14" fill="#fff"/></pattern>
+    <clipPath id="frame"><rect width="640" height="440" rx="10"/></clipPath>
+   </defs>
+   <g clip-path="url(#frame)">
+    <rect width="640" height="440" fill="url(#sky)"/>
+    <circle cx="500" cy="250" r="46" fill="#ffd1a3" opacity=".7"/>
+    <!-- far skyline -->
+    <g fill="#5d6f9a" opacity=".55">
+     <rect x="0" y="200" width="40" height="80"/><rect x="38" y="170" width="34" height="110"/><rect x="70" y="214" width="46" height="66"/><rect x="112" y="150" width="28" height="130"/><path d="M140 280V176l20-18 20 18v104z"/><rect x="186" y="204" width="44" height="76"/><rect x="390" y="188" width="38" height="92"/><rect x="426" y="140" width="30" height="140"/><rect x="454" y="210" width="52" height="70"/><rect x="560" y="176" width="40" height="104"/><rect x="598" y="206" width="42" height="74"/>
+    </g>
+    <g fill="#3c4d78" opacity=".8">
+     <rect x="20" y="236" width="60" height="44"/><rect x="96" y="226" width="44" height="54"/><rect x="470" y="232" width="70" height="48"/><rect x="560" y="222" width="54" height="58"/>
+    </g>
+    <!-- parking structure -->
+    <g>
+     <rect x="200" y="196" width="230" height="96" fill="#8b97ab"/>
+     <rect x="200" y="196" width="230" height="10" fill="#c7cfdb"/>
+     <rect x="200" y="226" width="230" height="8" fill="#c7cfdb"/><rect x="200" y="258" width="230" height="8" fill="#c7cfdb"/>
+     <g fill="#2a3550"><rect x="210" y="208" width="210" height="16"/><rect x="210" y="236" width="210" height="20"/><rect x="210" y="268" width="210" height="24"/></g>
+     <g fill="#ffd98a" opacity=".85"><rect x="226" y="214" width="14" height="4"/><rect x="290" y="244" width="14" height="4"/><rect x="352" y="214" width="14" height="4"/><rect x="380" y="276" width="14" height="4"/></g>
+    </g>
+    <!-- ground -->
+    <path d="M0 292h640v148H0z" fill="url(#road)"/>
+    <path d="M0 292h640v6H0z" fill="#59626d"/>
+    <!-- lane paint and loop detector -->
+    <path d="M110 440 250 298h14L136 440z" fill="#f2f4f7" opacity=".85"/>
+    <path d="M520 440 404 298h14l130 142z" fill="#f2f4f7" opacity=".85"/>
+    <rect x="300" y="352" width="120" height="44" rx="4" fill="none" stroke="#11151a" stroke-width="5" transform="skewX(-12)"/>
+    <rect x="300" y="352" width="120" height="44" rx="4" fill="none" stroke="#6d7782" stroke-width="2" transform="skewX(-12)"/>
+    <!-- P sign -->
+    <rect x="596" y="150" width="6" height="150" fill="#8a949f"/>
+    <rect x="566" y="110" width="66" height="66" rx="8" fill="#0a46a8" stroke="#fff" stroke-width="4"/>
+    <text x="599" y="162" text-anchor="middle" font-family="Overpass,Arial,sans-serif" font-weight="900" font-size="50" fill="#fff">P</text>
+    <!-- LPR camera pole -->
+    <rect x="64" y="150" width="9" height="200" fill="#5a646f"/><rect x="64" y="150" width="3" height="200" fill="#8d97a2"/>
+    <path d="M64 166h56v8H64z" fill="#5a646f"/>
+    <g transform="translate(104 152)">
+     <rect width="62" height="30" rx="6" fill="url(#steel)"/><rect y="22" width="62" height="8" rx="3" fill="#8f99a5"/>
+     <rect x="-12" y="-6" width="80" height="10" rx="4" fill="#d5dbe2"/>
+     <circle cx="50" cy="15" r="9" fill="#14181c"/><circle cx="50" cy="15" r="5" fill="#2d6fd6"/><circle cx="48" cy="13" r="1.8" fill="#bfe1ff"/>
+     <circle cx="14" cy="15" r="3" fill="#e2232b"/>
+    </g>
+    <path d="M166 168 268 330 300 318z" fill="#bfe1ff" opacity=".12"/>
+    <ellipse cx="72" cy="350" rx="22" ry="5" fill="#0d1014" opacity=".6"/>
+    <!-- kiosk -->
+    <ellipse cx="236" cy="390" rx="58" ry="9" fill="#0d1014" opacity=".55"/>
+    <rect x="196" y="250" width="80" height="138" rx="8" fill="#d9dee5"/>
+    <rect x="252" y="250" width="24" height="138" rx="6" fill="#aab3bf"/>
+    <rect x="190" y="240" width="92" height="18" rx="6" fill="#0a46a8"/>
+    <rect x="206" y="268" width="40" height="32" rx="3" fill="#0f1720"/>
+    <rect x="209" y="271" width="34" height="26" rx="2" fill="url(#glass)"/>
+    <path d="M213 290h8M213 284h18M213 278h12" stroke="#0b2f6e" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="210" y="310" width="32" height="20" rx="3" fill="#3c4652"/><rect x="214" y="318" width="24" height="3" fill="#14181c"/>
+    <g fill="#5d6772"><circle cx="214" cy="342" r="3.5"/><circle cx="226" cy="342" r="3.5"/><circle cx="238" cy="342" r="3.5"/><circle cx="214" cy="353" r="3.5"/><circle cx="226" cy="353" r="3.5"/><circle cx="238" cy="353" r="3.5"/></g>
+    <rect x="208" y="364" width="36" height="8" rx="2" fill="#14181c"/>
+    <!-- gate operator and arm -->
+    <ellipse cx="318" cy="390" rx="36" ry="7" fill="#0d1014" opacity=".55"/>
+    <rect x="296" y="300" width="44" height="88" rx="6" fill="#f4c21f"/>
+    <rect x="326" y="300" width="14" height="88" rx="5" fill="#c99a0e"/>
+    <rect x="300" y="318" width="22" height="28" rx="3" fill="#d9a915"/>
+    <circle cx="318" cy="306" r="8" fill="#3a434d"/>
+    <g transform="rotate(-24 318 306)">
+     <rect x="318" y="299" width="220" height="14" rx="7" fill="url(#stripe)"/>
+     <rect x="318" y="299" width="220" height="4" rx="2" fill="#fff" opacity=".35"/>
+    </g>
+    <circle cx="318" cy="306" r="4" fill="#cfd6de"/>
+    <!-- photo beam post -->
+    <rect x="430" y="330" width="10" height="58" rx="3" fill="#8b959f"/><circle cx="435" cy="340" r="3" fill="#e2232b"/>
+    <path d="M340 340h90" stroke="#ff5a5f" stroke-width="1.5" stroke-dasharray="4 5" opacity=".7"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<section class="figs band" aria-label="At a glance">
+ <div class="wrap">
+  <div class="fig"><b>TX · OK · LA</b><span>Three-state service and installation territory</span></div>
+  <div class="fig"><b>Blueprint → handoff</b><span>PARCS installs run end to end</span></div>
+  <div class="fig"><b>US Army</b><span>Active duty, Specialist, 2011–2015</span></div>
+  <div class="fig"><b>AI builder</b><span>Agents, automation and web apps, shipped</span></div>
+ </div>
+</section>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <h2>Project highlights</h2>
+  <p class="lede">What the job titles don't show: the work itself, and the extra pieces I took on.</p>
+  <div class="grid" id="projects"></div>
+ </div>
+</section>
+
+<section class="band" id="ai">
+ <div class="wrap">
+  <h2>AI and automation work</h2>
+  <p class="lede">I build with AI the way I work in the field: wire it up, prove it end to end, then fix what breaks.</p>
+  <div class="grid" id="aiwork"></div>
+ </div>
+</section>
+
+<section class="band" id="skills" style="background:var(--tint)">
+ <div class="wrap">
+  <h2>Skills by area</h2>
+  <p class="lede">Hands-on field skills, backed by networking, service management and the tools that keep a field team accountable.</p>
+  <div class="skills" id="skillgrid"></div>
+ </div>
+</section>
+
+<section class="band" id="path">
+ <div class="wrap">
+  <h2>Career path</h2>
+  <p class="lede">Army, then emergency medicine, then IT and service management, then field technology. Each one runs on staying calm under pressure, documenting carefully and leading small teams.</p>
+  <div class="tl" id="timeline"></div>
+  <div class="years" id="years"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Education and service</h2>
+  <div class="duo">
+   <div class="card"><div class="tag">Education</div><h3>Associate in Science (AS), Information Science</h3><p>Bucks County Community College, Newtown, PA · 2021–2024</p></div>
+   <div class="card"><div class="tag">Military service</div><h3>United States Army, Active Duty</h3><p>Rank: Specialist · Cannon Crew Member, Fort Carson, CO · October 2011–March 2015</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact band" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Let's talk</h2>
+   <p class="lede">Hiring for project coordination, field service engineering, AI and automation, or technical roles in parking, access control, security or building systems? I'd like to hear about it.</p>
+   <div class="direct">
+    <a href="mailto:samuel.v.holley@gmail.com"><span>@</span>samuel.v.holley@gmail.com</a>
+    <a href="/Samuel-Holley-Resume.pdf" download><span>PDF</span>Download my resume</a>
+   </div>
+  </div>
+  <form id="form" action="/api/contact" method="post">
+   <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required maxlength="120"></label>
+   <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+   <label for="f-msg">Message<textarea id="f-msg" name="message" required maxlength="5000"></textarea></label>
+   <label class="hp" aria-hidden="true">Leave this empty<input id="f-web" name="website" tabindex="-1" autocomplete="off"></label>
+   <div><button class="btn red" id="f-send" type="submit">Send message</button></div>
+   <div id="status" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+ <div class="wrap"><span>Samuel Holley · Houston, TX</span><a href="/Samuel-Holley-Resume.pdf" download>Resume PDF</a></div>
+</footer>
+
+<script>
+{
+const projects=[
+ {wide:1,tag:"Flash · 2024–present",t:"PARCS installations, end to end",d:["Commission parking systems at municipal, university and healthcare sites across Texas, Oklahoma and Louisiana.","Kiosks, credit card readers, automatic gate barriers, LPR cameras and variable message signs.","Work from blueprints and wiring diagrams through verified customer handoff."],tools:["PARCS","LPR","Blueprints","Wiring diagrams","Commissioning"]},
+ {tag:"Self-initiated",t:"A knowledge base for the field team",d:["Built and maintain a central knowledge repository, beyond my assigned duties.","Documents recurring field issues with the resolution paths that actually worked.","Organized so technicians can find the right reference quickly on site."],tools:["Documentation","Process standardization","Team enablement"]},
+ {tag:"Field diagnostics",t:"Getting revenue equipment back in service",d:["Diagnose electro-mechanical and network failures down to the component level.","Relay logic (SPDT/DPDT, latching, timed-delay), inductive loop detectors, photoelectric beams, pneumatic safety edges, IP and cellular links.","Preventative maintenance: sensor calibration, voltage checks and controller firmware updates."],tools:["Relay logic","Controller programming","Multimeter","Cat5e/Cat6","TCP/IP","Cellular modems"]},
+ {tag:"Project management track",t:"Learning PM from branch leadership",d:["1:1 mentoring on project and sales structures, standard operating procedures and Salesforce/TaskRay workflows.","Shadow the senior project manager and VP on customer calls, project kickoffs and installation scheduling.","On-site liaison who trains property managers and operators to cut avoidable service calls."],tools:["Salesforce","TaskRay","Scheduling","Customer training"]},
+ {tag:"Viletech · 2022–2024",t:"Running a service team",d:["Led service initiatives to completion and improved customer retention.","Defined and documented organizational roles to streamline workflows.","Coached staff on performance gaps, coordinated training, and reported to leadership and compliance."],tools:["IT service management","Coaching","Reporting","Process improvement"]}
+];
+const skills=[
+ ["Parking & access control",["PARCS (Parking Access & Revenue Control Systems)","LPR camera systems","Access control","Inductive loop detectors","Preventative maintenance"]],
+ ["Electrical & electro-mechanical",["Low-voltage electrical (12VDC/24VDC/120VAC)","Relay logic (SPDT/DPDT, latching, timed-delay)","Controller programming: parking/gate controllers, access control panels, PLCs, microcontrollers","Multimeter diagnostics","Electro-mechanical troubleshooting","Firmware updates"]],
+ ["Networking",["Cat5e/Cat6 termination","TCP/IP","Network infrastructure","Cellular modems","RS-232/RS-485 serial communications","Windows","Linux","Technical support"]],
+ ["Systems & tools",["Freshdesk","Zuper","CMMS/ticketing systems","Salesforce/TaskRay","Git & GitHub","CI/CD (GitHub Actions, Cloudflare)"]],
+ ["AI & automation",["Claude API / Claude Code","AI agents","MCP (Model Context Protocol)","LLM prompt design","GoHighLevel (workflows, Conversation AI, snapshots)","Cloudflare (Workers, Pages, KV, Tunnel, Zero Trust)","Docker","Linux server administration","Python (Playwright, scraping)","TypeScript","React","Next.js","Supabase","Firebase","Agentic AI workflows","AI-assisted development"]],
+ ["Project & service management",["Project management","IT project management","IT service management","Risk mitigation","Data analytics","Training & development","Supervising experience","Customer service","OSHA & PPE compliance"]]
+];
+const ai=[
+ {tag:"Founder and builder · 2026",t:"Lumexa: AI missed-call text-back for HVAC shops",d:["When a shop misses a call, Lumexa texts the caller back in the shop's name and keeps the conversation going until the owner takes over.","Pipeline: GoHighLevel webhooks to a Cloudflare Worker queue, then a scheduled AI agent that routes each lead and replies by SMS. Verified end to end with live delivery.","Found and fixed a silent cost leak (skipped events re-ran the AI about 27 times a day) with per-event deduplication.","Reusable client template, A2P 10DLC-compliant website and booking page, pricing and a lead-generation pipeline."],tools:["GoHighLevel","Cloudflare Workers + KV","AI agents","SMS automation"]},
+ {tag:"Built for my team",t:"Tools the Flash field team uses",d:["Shared task board for the Houston field techs: private reminders, claimable tasks, a recurring task pool and an admin portal. In daily use; 37 automated tests.","Prototyped a project management app for installation work with field, subcontractor and customer portal views."],tools:["React","TypeScript","Firebase","Next.js","Supabase"]},
+ {tag:"Home lab",t:"A self-hosted AI and automation lab",d:["Run AI agents, MCP tool servers, a private search engine, a web crawler and browser automation on my own Linux server.","Publish apps securely through Cloudflare Tunnel and Zero Trust Access.","Implemented the six-layer ACE cognitive architecture on the Claude API as a research project."],tools:["Docker","Linux","Claude API","MCP","Cloudflare Zero Trust"]}
+];
+const START=2011.75,END=2027;
+const jobs=[
+ {r:"Field Service Technician",o:"Flash · Houston, TX",a:2024.83,b:null,p:"PARCS installs across TX, OK and LA, training toward project management."},
+ {r:"Service Manager",o:"Viletech Computer Solutions · Philadelphia, PA",a:2022.33,b:2024.75,p:"Led the service team, improved retention, documented roles and workflows."},
+ {r:"System Support Analyst",o:"Bancroft · Cherry Hill, NJ",a:2022,b:2022.33,p:"Systems planning, testing and network solutions across sites."},
+ {r:"Emergency Room Technician",o:"St. Marys Medical Center · Langhorne, PA",a:2019.75,b:2021.83,p:"Shifting priorities in a high-volume emergency department."},
+ {r:"Emergency Medical Technician",o:"Newtown Ambulance Squad · Newtown, PA",a:2018.08,b:2020,p:"Critical patient care during emergency transports."},
+ {r:"Cannon Crew Member",o:"United States Army · Fort Carson, CO",a:2011.75,b:2015.17,p:"Led and coordinated a section of 3–5 soldiers."}
+];
+const now=new Date(),nowY=now.getFullYear()+now.getMonth()/12;
+const pct=y=>((y-START)/(END-START)*100).toFixed(2);
+const fmt=y=>{const yr=Math.floor(y),m=Math.round((y-yr)*12);return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Math.min(m,11)]+" "+yr};
+document.getElementById("projects").innerHTML=projects.map(x=>`<article class="card${x.wide?" wide":""}"><div class="tag">${x.tag}</div><h3>${x.t}</h3><ul>${x.d.map(i=>`<li>${i}</li>`).join("")}</ul><div class="tools">${x.tools.map(t=>`<span>${t}</span>`).join("")}</div></article>`).join("");
+document.getElementById("aiwork").innerHTML=ai.map(x=>`<article class="card"><div class="tag">${x.tag}</div><h3>${x.t}</h3><ul>${x.d.map(i=>`<li>${i}</li>`).join("")}</ul><div class="tools">${x.tools.map(t=>`<span>${t}</span>`).join("")}</div></article>`).join("");
+document.getElementById("skillgrid").innerHTML=skills.map(([h,l])=>`<div class="skill"><h3><i></i>${h}</h3><div class="chips">${l.map(s=>`<span>${s}</span>`).join("")}</div></div>`).join("");
+document.getElementById("timeline").innerHTML=jobs.map(j=>{const b=j.b??Math.min(nowY,END);return `<div class="row${j.b?"":" now"}"><div><h3>${j.r}</h3><small>${j.o}</small></div><div><div class="track" aria-hidden="true"><i style="left:${pct(j.a)}%;width:${(pct(b)-pct(j.a)).toFixed(2)}%"></i></div><small>${fmt(j.a)} – ${j.b?fmt(j.b):"Present"}</small><p>${j.p}</p></div></div>`}).join("");
+document.getElementById("years").innerHTML=[2012,2015,2018,2021,2024,2027].map(y=>`<span>${y}</span>`).join("");
+
+const form=document.getElementById("form"),status=document.getElementById("status"),send=document.getElementById("f-send");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ send.disabled=true;status.textContent="Sending…";
+ try{
+  const r=await fetch(form.action,{method:"POST",body:new FormData(form)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw new Error(j.error||"failed");
+  form.reset();status.textContent="Thanks, your message was sent. I'll reply by email.";
+ }catch(err){
+  status.innerHTML='That didn’t go through. Please email me at <a href="mailto:samuel.v.holley@gmail.com">samuel.v.holley@gmail.com</a>.';
+ }finally{send.disabled=false}
+});
+}
+</script>
+</body>
+</html>

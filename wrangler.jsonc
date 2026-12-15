@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "samuel-holley-resume",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    { "name": "CONTACT_EMAIL", "destination_address": "samuel.v.holley@gmail.com" }
+  ],
+  "routes": [
+    { "pattern": "samuelvholley.com", "custom_domain": true },
+    { "pattern": "www.samuelvholley.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
