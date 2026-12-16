@@ -25,7 +25,7 @@
 <nav aria-label="Main">
  <div class="wrap">
   <a class="brand" href="/"><b>SH</b>Samuel Holley</a>
-  <div class="links"><a href="#work">Work</a><a href="#controls">Controls</a><a href="#ai">AI</a><a href="#skills">Skills</a><a href="#path">Experience</a><a href="/resume/">Resume</a></div>
+  <div class="links"><a href="#work">Work</a><a href="#controls">Controls</a><a href="#ai">AI</a><a href="#personal">Projects</a><a href="#skills">Skills</a><a href="#path">Experience</a><a href="/resume/">Resume</a></div>
   <a class="btn solid" href="#contact">Contact</a>
  </div>
 </nav>
@@ -211,14 +211,21 @@
  </div>
 </section>
 
-<section id="skills" class="alt">
+<section id="personal" class="alt">
+ <div class="wrap">
+  <div class="head"><div class="kicker">Personal projects</div><h2>What I build on my own time</h2><p class="lede">Most of what I know about infrastructure and AI I learned by building it for myself first: my own servers, my own automations, my own tools.</p></div>
+  <div class="grid" id="personalwork"></div>
+ </div>
+</section>
+
+<section id="skills">
  <div class="wrap">
   <div class="head"><div class="kicker">Skills</div><h2>Skills by area</h2><p class="lede">Hands-on field skills, backed by networking, controls, service management and AI.</p></div>
   <div class="skills" id="skillgrid"></div>
  </div>
 </section>
 
-<section id="path">
+<section id="path" class="alt">
  <div class="wrap">
   <div class="head"><div class="kicker">Experience</div><h2>Career path</h2><p class="lede">Army, then emergency medicine, then IT and service management, then field technology. Each one runs on staying calm under pressure, documenting carefully and leading small teams.</p></div>
   <ol class="tl" id="timeline"></ol>
@@ -226,7 +233,7 @@
  </div>
 </section>
 
-<section id="build" class="alt">
+<section id="build">
  <div class="wrap">
   <div class="head"><div class="kicker">Under the hood</div><h2>How this site is built</h2><p class="lede">I built and run this site myself. It's hand-written, deployed from GitHub, and the panel on the right is live.</p></div>
   <div class="build">
@@ -302,8 +309,8 @@ const skills=[
  ["Parking & access control",ico('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>'),["PARCS (Parking Access & Revenue Control Systems)","LPR camera systems","Access control","Inductive loop detectors","Preventative maintenance"]],
  ["Electrical & controls",ico('<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>'),["Low-voltage electrical (12VDC/24VDC/120VAC)","Relay logic (SPDT/DPDT, latching, timed-delay)","Controller programming: parking/gate controllers, access control panels, PLCs, microcontrollers","Multimeter diagnostics","Electro-mechanical troubleshooting","Firmware updates"]],
  ["Networking",ico('<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M5 16v-3h14v3M12 8v5"/>'),["Cat5e/Cat6 termination","TCP/IP","Network infrastructure","Cellular modems","RS-232/RS-485 serial communications","Windows","Linux","Technical support"]],
- ["Systems & tools",ico('<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8Z"/>'),["Freshdesk","Zuper","CMMS/ticketing systems","Salesforce/TaskRay","Git & GitHub","CI/CD (GitHub Actions, Cloudflare)"]],
- ["AI & automation",ico('<path d="M12 3l1.9 4.6 4.6 1.9-4.6 1.9L12 16l-1.9-4.6-4.6-1.9 4.6-1.9Z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8Z"/>'),["Claude API / Claude Code","AI agents","MCP (Model Context Protocol)","LLM prompt design","GoHighLevel (workflows, Conversation AI, snapshots)","Cloudflare (Workers, Pages, KV, Tunnel, Zero Trust)","Docker","Linux server administration","Python (Playwright, scraping)","TypeScript","React","Next.js","Supabase","Firebase","Agentic AI workflows","AI-assisted development"]],
+ ["Systems & tools",ico('<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8Z"/>'),["Freshdesk","Zuper","CMMS/ticketing systems","Salesforce/TaskRay","Git & GitHub","CI/CD (GitHub Actions, Cloudflare)","Proxmox VE","RMM & remote support tools","ITFlow"]],
+ ["AI & automation",ico('<path d="M12 3l1.9 4.6 4.6 1.9-4.6 1.9L12 16l-1.9-4.6-4.6-1.9 4.6-1.9Z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8Z"/>'),["Claude API / Claude Code","AI agents","MCP (Model Context Protocol)","LLM prompt design","GoHighLevel (workflows, Conversation AI, snapshots)","Cloudflare (Workers, Pages, KV, Tunnel, Zero Trust)","Docker","Linux server administration","Python (Playwright, scraping)","TypeScript","React","Next.js","Supabase","Firebase","Agentic AI workflows","AI-assisted development","n8n workflow automation","Knowledge management (Obsidian, vector search)"]],
  ["Project & service management",ico('<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 11l2 2 4-4M9 17h6"/>'),["Project management","IT project management","IT service management","Risk mitigation","Data analytics","Training & development","Supervising experience","Customer service","OSHA & PPE compliance"]]
 ];
 const jobs=[
@@ -314,9 +321,18 @@ const jobs=[
  {r:"Emergency Medical Technician",o:"Newtown Ambulance Squad · Newtown, PA",a:"Feb 2018",b:"Jan 2020",p:"Critical patient care during emergency transports."},
  {r:"Cannon Crew Member",o:"United States Army · Fort Carson, CO",a:"Oct 2011",b:"Mar 2015",p:"Led and coordinated a section of 3–5 soldiers."}
 ];
+const personal=[
+ {tag:"Knowledge management",t:"A second brain for me and my AI tools",d:["An Obsidian vault of 940+ markdown notes: projects, research, how-tos and decisions.","Indexed with a local search engine that combines keyword and semantic (vector) search, and exposed to my AI agents over MCP so they can look things up before they act.","Paired with persistent AI memory, so work and decisions carry over between sessions."],tools:["Obsidian","Markdown","Vector search","MCP","AI memory"]},
+ {tag:"Automation",t:"AI email triage with n8n",d:["n8n workflows that use AI to read incoming email and organize it automatically, so the inbox sorts itself.","Built as visual, maintainable workflows rather than one-off scripts."],tools:["n8n","AI classification","Email automation","Workflows"]},
+ {tag:"Self-hosting",t:"Proxmox and Docker home lab",d:["A Proxmox virtualization host running virtual machines and Docker containers for my own services.","The same habits I use at work: document it, monitor it, and keep it off the open internet unless it's protected."],tools:["Proxmox VE","Docker","Linux","Virtualization"]},
+ {tag:"IT operations",t:"Self-hosted RMM and remote support",d:["Self-hosted a remote monitoring and management (RMM) and remote desktop platform, similar to NinjaOne Remote, to support machines without a paid service.","Self-hosted ITFlow for ticketing and IT documentation, plus maintenance scripts for routine upkeep."],tools:["RMM","Remote desktop","ITFlow","Scripting"]},
+ {tag:"Web and apps",t:"Websites and online services",d:["This site (hand-written, CI/CD from GitHub to Cloudflare) and lumexait.com, an A2P 10DLC-compliant business site.","FamilyHub: a React Native (Expo) family-management app on Supabase with real-time sync, replacing separate calendar, grocery and chore apps.","The Flash field team task board, live on Firebase."],tools:["Cloudflare Workers","React Native","Supabase","Firebase","TypeScript"]},
+ {tag:"Research",t:"An ACE cognitive architecture on Claude",d:["A small, current reimplementation of the six-layer ACE (Autonomous Cognitive Entity) architecture, from aspirational values down to task execution, running on the Claude API."],tools:["Python","Claude API","Agent architecture"]}
+];
 const card=x=>`<article class="card"><div class="tag">${x.tag}</div><h3>${x.t}</h3><ul>${x.d.map(i=>`<li>${i}</li>`).join("")}</ul><div class="tools">${x.tools.map(t=>`<span>${t}</span>`).join("")}</div>${x.href?`<a class="more" href="${x.href}">Read the case study →</a>`:""}</article>`;
 document.getElementById("projects").innerHTML=projects.map(card).join("");
 document.getElementById("aiwork").innerHTML=ai.map(card).join("");
+document.getElementById("personalwork").innerHTML=personal.map(card).join("");
 document.getElementById("skillgrid").innerHTML=skills.map(([h,i,l])=>`<div class="skill"><h3><span class="ico" aria-hidden="true">${i}</span>${h}</h3><div class="chips">${l.map(s=>`<span>${s}</span>`).join("")}</div></div>`).join("");
 document.getElementById("timeline").innerHTML=jobs.map(j=>`<li class="${j.b?"":"now"}"><div class="when">${j.a} – ${j.b||"Present"}</div><div><h3>${j.r}</h3><div class="org">${j.o}</div><p>${j.p}</p></div></li>`).join("");
 }
