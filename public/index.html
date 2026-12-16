@@ -321,6 +321,7 @@ footer a:hover{color:#fafafa;text-decoration:underline}
    <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
    <label for="f-msg">Message<textarea id="f-msg" name="message" required maxlength="5000"></textarea></label>
    <label class="hp" aria-hidden="true">Leave this empty<input id="f-web" name="website" tabindex="-1" autocomplete="off"></label>
+   <div id="f-check"></div>
    <button class="btn solid" id="f-send" type="submit">Send message</button>
    <div id="status" role="status" aria-live="polite"></div>
   </form>
@@ -370,6 +371,13 @@ document.getElementById("aiwork").innerHTML=ai.map(card).join("");
 document.getElementById("skillgrid").innerHTML=skills.map(([h,l])=>`<div class="skill"><h3><span class="ico" aria-hidden="true">${SK[h]||""}</span>${h}</h3><div class="chips">${l.map(s=>`<span>${s}</span>`).join("")}</div></div>`).join("");
 document.getElementById("timeline").innerHTML=jobs.map(j=>`<li class="${j.b?"":"now"}"><div class="when">${fmt(j.a)} – ${j.b?fmt(j.b):"Present"}</div><div><h3>${j.r}</h3><div class="org">${j.o}</div><p>${j.p}</p></div></li>`).join("");
 
+// Cloudflare Turnstile (invisible human check). Leave the key empty to turn it off.
+const TS_KEY="";
+if(TS_KEY){
+ window.tsReady=()=>turnstile.render("#f-check",{sitekey:TS_KEY,theme:"dark",size:"flexible",appearance:"interaction-only"});
+ const ts=document.createElement("script");ts.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady";ts.async=true;ts.defer=true;document.head.append(ts);
+}
+const tsReset=()=>{try{TS_KEY&&window.turnstile&&turnstile.reset("#f-check")}catch(e){}};
 const form=document.getElementById("form"),status=document.getElementById("status"),send=document.getElementById("f-send");
 form.addEventListener("submit",async e=>{
  e.preventDefault();
@@ -383,7 +391,7 @@ form.addEventListener("submit",async e=>{
   form.reset();status.textContent="Thanks, your message was sent. I'll reply by email.";
  }catch(err){
   status.innerHTML='That didn’t go through. Please email me at <a href="mailto:samuel.v.holley@gmail.com">samuel.v.holley@gmail.com</a>.';
- }finally{send.disabled=false;send.textContent="Send message"}
+ }finally{send.disabled=false;send.textContent="Send message";tsReset()}
 });
 }
 </script>

@@ -13,6 +13,25 @@ const oneLine = (s, max) => String(s ?? "").replace(/[\r\n]+/g, " ").trim().slic
 const b64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 const encWord = (s) => `=?UTF-8?B?${b64(s)}?=`;
 
+// Server-side Turnstile check (https://developers.cloudflare.com/turnstile/get-started/server-side-validation/).
+async function verifyTurnstile(secret, token, request) {
+  if (!token || typeof token !== "string" || token.length > 2048) return false;
+  const body = new FormData();
+  body.append("secret", secret);
+  body.append("response", token);
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (ip) body.append("remoteip", ip);
+  body.append("idempotency_key", crypto.randomUUID());
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
+    const result = await r.json();
+    return result.success === true;
+  } catch (err) {
+    console.error("turnstile verify failed", err);
+    return false;
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -24,6 +43,14 @@ export default {
 
     // Honeypot: bots fill the hidden "website" field. Pretend success.
     if (String(form.get("website") ?? "").trim()) return json({ ok: true });
+
+    // Cloudflare Turnstile: enforced once the TURNSTILE_SECRET secret is set on the Worker.
+    if (env.TURNSTILE_SECRET) {
+      const human = await verifyTurnstile(env.TURNSTILE_SECRET, form.get("cf-turnstile-response"), request);
+      if (!human) {
+        return json({ ok: false, error: "Please complete the verification check and try again." }, 400);
+      }
+    }
 
     const name = oneLine(form.get("name"), 120);
     const email = oneLine(form.get("email"), 200);
