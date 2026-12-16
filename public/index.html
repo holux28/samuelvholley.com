@@ -372,7 +372,7 @@ document.getElementById("skillgrid").innerHTML=skills.map(([h,l])=>`<div class="
 document.getElementById("timeline").innerHTML=jobs.map(j=>`<li class="${j.b?"":"now"}"><div class="when">${fmt(j.a)} – ${j.b?fmt(j.b):"Present"}</div><div><h3>${j.r}</h3><div class="org">${j.o}</div><p>${j.p}</p></div></li>`).join("");
 
 // Cloudflare Turnstile (invisible human check). Leave the key empty to turn it off.
-const TS_KEY="";
+const TS_KEY="0x4AAAAAAGy07Qh3LJsdc2HF";
 if(TS_KEY){
  window.tsReady=()=>turnstile.render("#f-check",{sitekey:TS_KEY,theme:"dark",size:"flexible",appearance:"interaction-only"});
  const ts=document.createElement("script");ts.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady";ts.async=true;ts.defer=true;document.head.append(ts);
