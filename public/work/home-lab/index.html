@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-hosted job-search platform · Samuel Holley</title>
+<meta name="claude:search" content="Case study page about a home Linux server running Reactive Resume, JobOps, Postiz, SearXNG and crawl4ai in Docker, published only through Cloudflare Tunnel behind Zero Trust Access. Clean light article layout.">
+<meta name="description" content="How Samuel Holley runs his job-search tools on a home Linux server: Docker, Cloudflare Tunnel and Zero Trust Access.">
+<meta property="og:title" content="Self-hosted job-search platform · Samuel Holley">
+<meta property="og:description" content="How Samuel Holley runs his job-search tools on a home Linux server: Docker, Cloudflare Tunnel and Zero Trust Access.">
+<meta property="og:url" content="https://samuelvholley.com/work/home-lab/">
+<link rel="canonical" href="https://samuelvholley.com/work/home-lab/">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='%23fff'%3ESH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="/"><b>SH</b>Samuel Holley</a>
+  <div class="links"><a href="/#work">Work</a><a href="/#controls">Controls</a><a href="/#ai">AI</a><a href="/#skills">Skills</a><a href="/#path">Experience</a><a href="/resume/">Resume</a></div>
+  <a class="btn solid" href="/#contact">Contact</a>
+ </div>
+</nav>
+<main id="main">
+<section class="case-hero">
+ <div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / <a href="/#work">Work</a> / Self-hosted job-search platform</div>
+  <div class="kicker">Case study · Infrastructure</div>
+  <h1>A self-hosted job-search platform on my own server</h1>
+  <p class="lede">I run a Linux server at home that hosts the tools behind my own job search, each in Docker and published to the internet only through Cloudflare, behind a Zero Trust login.</p>
+  <div class="meta"><span class="pill">Ubuntu 24.04 · Docker</span><span class="pill">Cloudflare Tunnel + Zero Trust Access</span><span class="pill">2026</span></div>
+ </div>
+</section>
+<section style="padding-top:0">
+ <div class="wrap prose">
+  <h2>What runs on it</h2>
+  <ul>
+   <li><b>Reactive Resume:</b> my resume, with its own PostgreSQL database, Redis cache and S3-compatible file storage. AI tools can read and edit it through its MCP server.</li>
+   <li><b>JobOps:</b> searches job boards, scores each listing against my resume, and tailors a resume for each role. It runs on Claude through my existing subscription rather than pay-per-use API credits.</li>
+   <li><b>Postiz:</b> a social scheduler backed by its own Postgres, Redis and a Temporal workflow engine, for posting to LinkedIn through LinkedIn's official API.</li>
+   <li><b>SearXNG and crawl4ai:</b> a private search engine and a web crawler that my AI tools can use.</li>
+   <li><b>Claude Code:</b> on the server itself, connected to Reactive Resume so it can make resume edits I approve.</li>
+  </ul>
+  <h2>How it's secured</h2>
+  <ul>
+   <li><b>No open ports.</b> Nothing is port-forwarded at the router. A Cloudflare Tunnel carries traffic out from the server.</li>
+   <li><b>Zero Trust in front of every app.</b> Each web app sits behind Cloudflare Access, so a visitor has to prove who they are by email before they can even reach the app's own login page.</li>
+   <li><b>Least exposure inside, too.</b> Newer services listen only on the server's loopback address, default database passwords are replaced, open sign-ups are turned off once accounts exist, and secrets live in private config files, never in git.</li>
+   <li><b>Test before trusting.</b> When I added an app, I checked anonymous requests were sent to the login page before leaving it running. When one wasn't, I took the app offline until the access policy was fixed.</li>
+  </ul>
+  <h2>Problems I worked through</h2>
+  <ul>
+   <li><b>Port conflicts:</b> an optional dashboard in Postiz's stack wanted the same port as my search engine, so I removed the parts that weren't needed instead of moving working services.</li>
+   <li><b>A broken black remote-desktop session:</b> traced it to a stuck xrdp session and reset it cleanly.</li>
+   <li><b>A misleading "invalid API key" error:</b> the error pointed at the API version, but by testing the key directly against the API I traced it to a copy button that wasn't copying the full key.</li>
+   <li><b>Network move:</b> moved the server to a new network and updated every connection to use the machine's name instead of a fixed IP.</li>
+  </ul>
+  <h2>Stack</h2>
+  <div class="tools"><span>Ubuntu Linux</span><span>Docker Compose</span><span>PostgreSQL</span><span>Redis</span><span>Cloudflare Tunnel</span><span>Cloudflare Zero Trust</span><span>MCP</span><span>Claude Code</span><span>SSH</span><span>xrdp</span></div>
+  <div class="next"><a href="/work/field-task-board/">← Field team task board</a><a href="/#contact">Get in touch →</a></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap"><span>© Samuel Holley · Houston, TX</span><span><a href="/">Home</a> · <a href="/resume/">Resume</a> · <a href="/Samuel-Holley-Resume.pdf" download>PDF</a> · <a href="https://github.com/holux28/samuelvholley.com" target="_blank" rel="noopener">Source on GitHub</a></span></div>
+</footer>
+</body>
+</html>

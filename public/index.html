@@ -107,20 +107,34 @@
 
 <section id="work">
  <div class="wrap">
-  <div class="head"><div class="kicker">Featured work</div><h2>Two case studies</h2><p class="lede">One from the field, one from the AI side. Each goes deeper than a resume can.</p></div>
-  <div class="grid">
+  <div class="head"><div class="kicker">Featured work</div><h2>Case studies</h2><p class="lede">Four projects in detail: what the problem was, how I built or ran it, and what broke along the way.</p></div>
+  <div class="grid two">
    <a class="card case-link" href="/work/parcs-commissioning/">
     <div class="tag">Field · Flash · 2024–present</div>
     <h3>PARCS commissioning, blueprint to handoff</h3>
-    <p class="case-sum">How I take a parking lane from wiring diagrams to a working, signed-off site across TX, OK and LA, and keep revenue equipment running afterward.</p>
+    <p class="case-sum">Six steps from wiring diagrams to customer sign-off on municipal, university and healthcare sites across TX, OK and LA, then keeping the revenue equipment running: relay logic, loops, beams, safety edges and IP/cellular links.</p>
     <div class="tools"><span>PARCS</span><span>LPR</span><span>Relay logic</span><span>Commissioning</span></div>
     <span class="more">Read the case study →</span>
    </a>
    <a class="card case-link" href="/work/lumexa/">
     <div class="tag">AI · Founder and builder · 2026</div>
     <h3>Lumexa: AI missed-call text-back for HVAC shops</h3>
-    <p class="case-sum">An event pipeline from GoHighLevel to a Cloudflare Worker to an AI agent that texts missed callers back in the shop's name. Verified end to end.</p>
-    <div class="tools"><span>AI agents</span><span>Cloudflare Workers</span><span>GoHighLevel</span><span>SMS</span></div>
+    <p class="case-sum">GoHighLevel webhooks → a Cloudflare Worker queue → a Claude Haiku agent on a one-minute schedule that texts missed callers back in the shop's name. Five-workflow client template, and two production bugs found and fixed.</p>
+    <div class="tools"><span>AI agents</span><span>Cloudflare Workers + KV</span><span>GoHighLevel</span><span>SMS</span></div>
+    <span class="more">Read the case study →</span>
+   </a>
+   <a class="card case-link" href="/work/field-task-board/">
+    <div class="tag">Software · Built for my team · 2026</div>
+    <h3>A task board my field team uses daily</h3>
+    <p class="case-sum">Private, shared and recurring tasks, a weighted wheel that brings up stale work, and an admin portal. React 19 and Firebase, locked down with security rules I wrote and covered by 37 tests.</p>
+    <div class="tools"><span>React</span><span>TypeScript</span><span>Firestore</span><span>Security rules</span><span>Vitest</span></div>
+    <span class="more">Read the case study →</span>
+   </a>
+   <a class="card case-link" href="/work/home-lab/">
+    <div class="tag">Infrastructure · Home server · 2026</div>
+    <h3>A self-hosted job-search platform</h3>
+    <p class="case-sum">Reactive Resume, JobOps, Postiz, a private search engine and a crawler, each in Docker on my own Linux server, published only through a Cloudflare Tunnel behind a Zero Trust login. No open ports.</p>
+    <div class="tools"><span>Linux</span><span>Docker</span><span>Cloudflare Zero Trust</span><span>PostgreSQL</span><span>MCP</span></div>
     <span class="more">Read the case study →</span>
    </a>
   </div>
@@ -193,7 +207,7 @@
    </div>
   </div>
   <div class="grid" style="margin-top:20px" id="aiwork"></div>
-  <p class="after"><a class="btn soft" href="/work/lumexa/">Read the Lumexa case study →</a></p>
+  <p class="after"><a class="btn soft" href="/work/lumexa/">Read the full Lumexa case study →</a></p>
  </div>
 </section>
 
@@ -281,8 +295,8 @@ const projects=[
  {tag:"Viletech · 2022–2024",t:"Running a service team",d:["Led service initiatives to completion and improved customer retention.","Defined and documented organizational roles to streamline workflows.","Coached staff on performance gaps, coordinated training, and reported to leadership and compliance."],tools:["IT service management","Coaching","Reporting","Process improvement"]}
 ];
 const ai=[
- {tag:"Built for my team",t:"Tools the Flash field team uses",d:["Shared task board for the Houston field techs: private reminders, claimable tasks, a recurring task pool and an admin portal. In daily use; 37 automated tests.","Prototyped a project management app for installation work with field, subcontractor and customer portal views."],tools:["React","TypeScript","Firebase","Next.js","Supabase"]},
- {tag:"Home lab",t:"A self-hosted AI and automation lab",d:["Run AI agents, MCP tool servers, a private search engine, a web crawler and browser automation on my own Linux server.","Publish apps securely through Cloudflare Tunnel and Zero Trust Access.","Implemented the six-layer ACE cognitive architecture on the Claude API as a research project."],tools:["Docker","Linux","Claude API","MCP","Cloudflare Zero Trust"]}
+ {tag:"Built for my team",t:"Tools the Flash field team uses",href:"/work/field-task-board/",d:["Shared task board for the two Houston field techs: private reminders, claimable tasks, a day-of-week recurring pool and a weighted wheel with live odds. In daily use; 37 automated tests.","Prototyped a project management app for installation work (Next.js, Supabase with row-level security) with separate field, subcontractor and customer portal views."],tools:["React 19","TypeScript","Firebase","Next.js","Supabase"]},
+ {tag:"Home lab",t:"A self-hosted AI and automation lab",href:"/work/home-lab/",d:["Run AI agents, MCP tool servers, SearXNG search, a crawl4ai web crawler and Playwright browser automation on my own Ubuntu server.","Host my job-search tools (Reactive Resume, JobOps, Postiz) in Docker behind Cloudflare Tunnel and Zero Trust Access.","Implemented the six-layer ACE cognitive architecture on the Claude API as a research project."],tools:["Docker","Linux","Claude API","MCP","Cloudflare Zero Trust"]}
 ];
 const skills=[
  ["Parking & access control",ico('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>'),["PARCS (Parking Access & Revenue Control Systems)","LPR camera systems","Access control","Inductive loop detectors","Preventative maintenance"]],
@@ -300,7 +314,7 @@ const jobs=[
  {r:"Emergency Medical Technician",o:"Newtown Ambulance Squad · Newtown, PA",a:"Feb 2018",b:"Jan 2020",p:"Critical patient care during emergency transports."},
  {r:"Cannon Crew Member",o:"United States Army · Fort Carson, CO",a:"Oct 2011",b:"Mar 2015",p:"Led and coordinated a section of 3–5 soldiers."}
 ];
-const card=x=>`<article class="card"><div class="tag">${x.tag}</div><h3>${x.t}</h3><ul>${x.d.map(i=>`<li>${i}</li>`).join("")}</ul><div class="tools">${x.tools.map(t=>`<span>${t}</span>`).join("")}</div></article>`;
+const card=x=>`<article class="card"><div class="tag">${x.tag}</div><h3>${x.t}</h3><ul>${x.d.map(i=>`<li>${i}</li>`).join("")}</ul><div class="tools">${x.tools.map(t=>`<span>${t}</span>`).join("")}</div>${x.href?`<a class="more" href="${x.href}">Read the case study →</a>`:""}</article>`;
 document.getElementById("projects").innerHTML=projects.map(card).join("");
 document.getElementById("aiwork").innerHTML=ai.map(card).join("");
 document.getElementById("skillgrid").innerHTML=skills.map(([h,i,l])=>`<div class="skill"><h3><span class="ico" aria-hidden="true">${i}</span>${h}</h3><div class="chips">${l.map(s=>`<span>${s}</span>`).join("")}</div></div>`).join("");

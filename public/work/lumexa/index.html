@@ -33,7 +33,7 @@
   <div class="crumbs"><a href="/">Home</a> / <a href="/#work">Work</a> / Lumexa</div>
   <div class="kicker">Case study · AI automation</div>
   <h1>Lumexa: an AI that answers the calls HVAC shops miss</h1>
-  <p class="lede">I designed and built an AI missed-call text-back system on GoHighLevel, Cloudflare and a scheduled AI agent, then proved it end to end with a real, delivered text message.</p>
+  <p class="lede">I designed and built an AI missed-call text-back system on GoHighLevel, a Cloudflare Worker and a scheduled AI agent, packaged it as a reusable client template, and proved it end to end with a real, delivered text message.</p>
   <div class="meta"><span class="pill">Founder and builder</span><span class="pill">2026</span><span class="pill">Status: built and verified, pre-launch</span><a class="pill" href="https://lumexait.com" target="_blank" rel="noopener">lumexait.com ↗</a></div>
  </div>
 </section>
@@ -51,27 +51,56 @@
 <section style="padding-top:0">
  <div class="wrap prose">
   <h2>The problem</h2>
-  <p>HVAC shops miss calls constantly: after hours, while a tech is up on a roof, or when two lines ring at once. A missed caller usually just dials the next company, and in HVAC the shop that answers first usually wins the job.</p>
-  <h2>What I built</h2>
+  <p>HVAC shops miss calls constantly: after hours, while a tech is up on a roof, or when two lines ring at once. A missed caller usually just dials the next company, and in HVAC the shop that answers first usually wins the job. Lumexa's job is to buy the owner time without taking the conversation away from them.</p>
+
+  <h2>Architecture</h2>
+  <h3>1. The webhook bridge (Cloudflare Worker + KV)</h3>
+  <p>GoHighLevel workflows post events to a small Worker I wrote. It exposes four endpoints:</p>
   <ul>
-   <li><b>An instant text-back.</b> When a call is missed, Lumexa texts the caller back in the shop's name and keeps the conversation going until the owner takes over.</li>
-   <li><b>An event pipeline.</b> GoHighLevel workflow webhooks go to a small Cloudflare Worker that buffers them in KV. A scheduled AI agent pulls new events, routes each lead and replies by SMS through the GoHighLevel API.</li>
-   <li><b>A reusable client template.</b> A GoHighLevel snapshot driven by custom values, so a new shop is configured from one form, with no client-specific text hard-coded anywhere.</li>
-   <li><b>The business side.</b> An A2P 10DLC-compliant company website (SMS consent, privacy policy, STOP/HELP terms), a booking page, the founding offer and pricing, and a lead-generation pipeline.</li>
+   <li><code>POST /ghl</code>: receives workflow webhooks, checked against a shared token header, and stores each event in KV</li>
+   <li><code>GET /pull</code>: returns waiting events as <code>{ count, events: [{ id, receivedAt, payload }] }</code></li>
+   <li><code>POST /ack</code>: deletes the events the agent has finished with</li>
+   <li><code>GET /health</code>: a liveness check</li>
   </ul>
-  <h2>Design decisions</h2>
-  <h3>Buffer instead of a tunnel</h3>
-  <p>Instead of exposing the AI host to the internet, webhooks land in a Cloudflare Worker and wait in KV until the agent pulls them. No open port, and events survive the AI host being offline.</p>
-  <h3>Prove it end to end</h3>
-  <p>I didn't call it done until a real inbound message went all the way through: customer reply → GoHighLevel workflow → Worker → KV buffer → AI agent → a delivered SMS from the business number, with the buffer acknowledged and drained afterward.</p>
-  <h2>The bug that cost money</h2>
-  <div class="callout">Events the agent decided to skip were never acknowledged, so the scheduler kept re-firing the AI on them every minute until they expired: about <b>27 redundant AI runs in a day</b>.</div>
-  <p>I fixed it in two layers: per-event deduplication at the gate that triggers the agent, and a rule that every skipped event must still be acknowledged. Then I verified it live with an injected test event: one AI run, acknowledged, no text sent, no loop.</p>
+  <p>I chose a buffer over a tunnel deliberately: the AI host never exposes a port, and events survive the host or laptop being offline.</p>
+  <h3>2. The responder (scheduled AI agent)</h3>
+  <ul>
+   <li>A gate script polls the buffer and holds each event for about <b>150 seconds</b> before the agent acts on it.</li>
+   <li>A responder job runs about every minute on <b>Claude Haiku</b>, kept inside a set token budget.</li>
+   <li>It classifies and routes each lead (for example, a new lead goes to the sales track), moves it through a six-stage pipeline (<i>New Lead → Contacted → Qualified → Proposal Sent → Negotiation → Closed</i>), and replies through GoHighLevel's messaging API from the business number.</li>
+   <li>Sales replies are required to end with one forward-looking discovery question, so the thread keeps moving.</li>
+  </ul>
+  <h3>3. The client template (GoHighLevel snapshot)</h3>
+  <p>Everything a new HVAC client needs is packaged as one snapshot, with <b>no client-specific text anywhere</b>. Every message reads from custom values such as company name, office hours, callback window, service area, booking link and review link, so onboarding a shop means filling in one form and running a checklist. The snapshot includes:</p>
+  <ul>
+   <li>Custom fields, tags, a <b>Jobs</b> pipeline and two round-robin calendars</li>
+   <li>A website lead form</li>
+   <li>Five workflows: <b>Missed call → instant text-back</b>, <b>Website form → speed to lead</b>, <b>Appointment booked → confirm and remind</b>, <b>Job done → review request</b>, and <b>No-show → rebook</b>. They ship switched off and are turned on per client after testing.</li>
+   <li>A Conversation AI bot prompt in two versions: a demo-line bot and a per-client template</li>
+  </ul>
+
+  <h2>Proving it end to end</h2>
+  <p>I didn't call it done until a real message went all the way through: an inbound reply → GoHighLevel "customer replied" workflow → Worker → KV buffer → age gate → responder → routed as a new sales lead → a <b>delivered SMS</b> from the business number, with the buffer acknowledged and drained afterward.</p>
+
+  <h2>Two failures I found and fixed</h2>
+  <div class="callout"><b>The silent cost leak.</b> Events the agent decided to skip were never acknowledged, so the gate re-fired the AI on them every minute until they expired: about <b>27 redundant AI runs in a day</b>.</div>
+  <p>Fixed in two layers: per-event deduplication at the gate (each event can trigger the agent only a capped number of times), and a rule that every skipped event must still be acknowledged. Verified live with an injected test event: one AI run, acknowledged, no text sent, no loop.</p>
+  <div class="callout"><b>The budget ceiling.</b> The model's default maximum output was far larger than the account's remaining credits, so the provider rejected every run.</div>
+  <p>I set explicit output limits sized to what a text reply actually needs, so runs stay small, predictable and inside budget.</p>
+
+  <h2>Compliance and launch prep</h2>
+  <ul>
+   <li>An A2P 10DLC-ready website on Cloudflare Pages: SMS consent language, privacy policy (including the "mobile information is not shared" clause), SMS terms with STOP/HELP, terms of service and contact pages</li>
+   <li>A booking page wired into GoHighLevel</li>
+   <li>A founding offer with locked-in pricing for the first shops, plus a lead-generation pipeline: prospect scraping, email discovery and cold outreach drafts</li>
+  </ul>
+
   <h2>Stack</h2>
-  <div class="tools"><span>GoHighLevel workflows</span><span>Conversation AI</span><span>Cloudflare Workers</span><span>Workers KV</span><span>AI agents</span><span>LLM prompt design</span><span>SMS / A2P 10DLC</span><span>Cloudflare Pages</span></div>
+  <div class="tools"><span>GoHighLevel workflows</span><span>Conversation AI</span><span>Cloudflare Workers</span><span>Workers KV</span><span>Claude Haiku</span><span>AI agents</span><span>Cron scheduling</span><span>Python scraping</span><span>SMS / A2P 10DLC</span><span>Cloudflare Pages</span></div>
+
   <h2>What it shows</h2>
-  <p>I can take a business problem, design the system, build every piece, find the failure that doesn't show up in a demo, and fix it properly. It's the same approach I use commissioning a parking lane, applied to software.</p>
-  <div class="next"><a href="/work/parcs-commissioning/">← PARCS commissioning case study</a><a href="/#contact">Get in touch →</a></div>
+  <p>I can take a business problem, design the system, build every piece, find the failures that don't show up in a demo, and fix them properly. It's the same approach I use commissioning a parking lane, applied to software.</p>
+  <div class="next"><a href="/work/parcs-commissioning/">← PARCS commissioning</a><a href="/work/field-task-board/">Field team task board →</a></div>
  </div>
 </section>
 </main>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field team task board case study · Samuel Holley</title>
+<meta name="claude:search" content="Case study page about a shared task board built for a two-person field technician team: private, shared and recurring tasks, a weighted wheel, an admin portal, Firestore security rules and 37 tests. Clean light article layout.">
+<meta name="description" content="How Samuel Holley built a task board his field team uses daily: React, Firebase, security rules and 37 automated tests.">
+<meta property="og:title" content="Field team task board case study · Samuel Holley">
+<meta property="og:description" content="How Samuel Holley built a task board his field team uses daily: React, Firebase, security rules and 37 automated tests.">
+<meta property="og:url" content="https://samuelvholley.com/work/field-task-board/">
+<link rel="canonical" href="https://samuelvholley.com/work/field-task-board/">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='%23fff'%3ESH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="brand" href="/"><b>SH</b>Samuel Holley</a>
+  <div class="links"><a href="/#work">Work</a><a href="/#controls">Controls</a><a href="/#ai">AI</a><a href="/#skills">Skills</a><a href="/#path">Experience</a><a href="/resume/">Resume</a></div>
+  <a class="btn solid" href="/#contact">Contact</a>
+ </div>
+</nav>
+<main id="main">
+<section class="case-hero">
+ <div class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / <a href="/#work">Work</a> / Field team task board</div>
+  <div class="kicker">Case study · Software for my own team</div>
+  <h1>A task board my field team actually uses</h1>
+  <p class="lede">Two technicians cover the Houston market. Between dispatches there's always work that matters but never gets scheduled, so I built a shared board for it, with a weighted wheel for when nothing's dispatched.</p>
+  <div class="meta"><span class="pill">Built for the Flash Houston field team</span><span class="pill">2026</span><span class="pill">Live, in daily use</span><span class="pill">37 automated tests</span></div>
+ </div>
+</section>
+<section style="padding-top:0">
+ <div class="wrap prose">
+  <h2>What it does</h2>
+  <ul>
+   <li><b>Mine:</b> private reminders that only their author can read.</li>
+   <li><b>Shared:</b> open tasks either tech can claim.</li>
+   <li><b>Pool:</b> recurring work, scheduled by day of the week.</li>
+   <li><b>The wheel:</b> a weighted random pick from the pool. Tasks that haven't been done in a while come up more often, a task finished today stays possible but unlikely, and the odds are shown live.</li>
+   <li><b>Admin:</b> add or remove teammates and promote admins from inside the app, with no redeploy.</li>
+  </ul>
+  <h2>How it's built</h2>
+  <ul>
+   <li>React 19, TypeScript, Vite 8 and Tailwind 4</li>
+   <li>Firebase: Firestore for data, Google sign-in, and Hosting. No server and no monthly bill at this usage.</li>
+   <li><b>Why Firestore over Supabase:</b> Supabase's free tier pauses a project after about a week idle, which is a bad fit for a tool used in bursts. Firestore doesn't pause.</li>
+  </ul>
+  <h2>Security as data, not config</h2>
+  <p>Access is a <code>members</code> collection keyed by email, enforced by Firestore security rules I wrote:</p>
+  <ul>
+   <li>Personal tasks are private to their author.</li>
+   <li>A task's creator and type can't be changed after it's created.</li>
+   <li>Two anti-lockout guards: nobody can edit the pinned owner, and nobody can edit their own access row.</li>
+   <li>A teammate can be added before they've ever signed in.</li>
+  </ul>
+  <h2>Tested</h2>
+  <p>37 automated tests (Vitest) cover the wheel's weighting, the wheel geometry round trip, the weekday mapping (Monday first, empty schedule means every day) and the access-list guards: email normalization, lockout rules and roster ordering. A separate preview harness renders the wheel against mock data without touching Firebase.</p>
+  <h2>Stack</h2>
+  <div class="tools"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>Firestore</span><span>Firebase Auth</span><span>Firebase Hosting</span><span>Security rules</span><span>Vitest</span></div>
+  <div class="next"><a href="/work/lumexa/">← Lumexa</a><a href="/work/home-lab/">Self-hosted job-search platform →</a></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap"><span>© Samuel Holley · Houston, TX</span><span><a href="/">Home</a> · <a href="/resume/">Resume</a> · <a href="/Samuel-Holley-Resume.pdf" download>PDF</a> · <a href="https://github.com/holux28/samuelvholley.com" target="_blank" rel="noopener">Source on GitHub</a></span></div>
+</footer>
+</body>
+</html>
