@@ -1,6 +1,6 @@
 # samuelvholley.com
 
-Personal resume website for Samuel Holley — field service technician moving into project management, with hands-on AI and automation work.
+Personal resume website for Samuel Holley — field service technician delivering IT and hardware solutions, with cloud, networking and AI automation experience.
 
 **Live:** https://samuelvholley.com
 
