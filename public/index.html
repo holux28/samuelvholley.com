@@ -145,67 +145,46 @@
 
 <section id="controls" class="alt">
  <div class="wrap">
-  <div class="head"><div class="kicker">Try it</div><h2>Gate controller logic</h2><p class="lede">A simplified version of the relay logic behind an entry gate, the kind I troubleshoot at the component level. Flip the inputs and watch the rungs energize.</p></div>
-  <div class="relay" id="relay">
-   <div class="ladder">
-    <svg viewBox="0 0 600 300" role="img" aria-labelledby="ld-t">
-     <title id="ld-t">Ladder diagram: rung 1 latches relay CR1 when a car is on the arming loop and a valid ticket is presented; rung 2 opens the gate while CR1, the closing loop or the safety edge is active.</title>
-     <line x1="20" y1="20" x2="20" y2="275" class="rail"/><line x1="580" y1="20" x2="580" y2="275" class="rail"/>
-     <text x="30" y="24" class="tag">R1 · VEND LATCH</text>
-     <path id="w-r1a" class="w" d="M20 50H80"/>
-     <g id="c-arm" class="ct"><path d="M80 38v24M110 38v24"/></g><text x="95" y="80" text-anchor="middle">ARM LOOP</text>
-     <path id="w-r1b" class="w" d="M110 50H190"/>
-     <g id="c-vend" class="ct"><path d="M190 38v24M220 38v24"/></g><text x="205" y="80" text-anchor="middle">VEND</text>
-     <path id="w-r1c" class="w" d="M220 50H300"/>
-     <path id="w-r1d" class="w" d="M20 110H80"/>
-     <g id="c-cr1a" class="ct"><path d="M80 98v24M110 98v24"/></g><text x="95" y="140" text-anchor="middle">CR1</text>
-     <path id="w-r1e" class="w" d="M110 110H190"/>
-     <g id="c-exit" class="ct"><path d="M190 98v24M220 98v24M186 124 224 96"/></g><text x="205" y="140" text-anchor="middle">CLEARED (NC)</text>
-     <path id="w-r1f" class="w" d="M220 110H300V50"/>
-     <path id="w-r1g" class="w" d="M300 50H474"/>
-     <circle id="coil-cr1" class="coil" cx="490" cy="50" r="16"/><text x="490" y="54" text-anchor="middle">CR1</text>
-     <path id="w-r1h" class="w" d="M506 50H580"/>
-     <text x="30" y="162" class="tag">R2 · GATE OPEN</text>
-     <path id="w-r2a" class="w" d="M20 185H80"/>
-     <g id="c-cr1b" class="ct"><path d="M80 173v24M110 173v24"/></g><text x="95" y="213" text-anchor="middle">CR1</text>
-     <path id="w-r2b" class="w" d="M110 185H300"/>
-     <path id="w-r2c" class="w" d="M20 225H80"/>
-     <g id="c-close" class="ct"><path d="M80 213v24M110 213v24"/></g><text x="95" y="253" text-anchor="middle">CLOSING LOOP</text>
-     <path id="w-r2d" class="w" d="M110 225H300V185"/>
-     <path id="w-r2e" class="w" d="M20 262H150"/>
-     <g id="c-edge" class="ct"><path d="M150 250v24M180 250v24"/></g><text x="165" y="292" text-anchor="middle">SAFETY EDGE</text>
-     <path id="w-r2f" class="w" d="M180 262H300V225"/>
-     <path id="w-r2g" class="w" d="M300 185H474"/>
-     <circle id="coil-gate" class="coil" cx="490" cy="185" r="16"/><text x="490" y="189" text-anchor="middle">GATE</text>
-     <path id="w-r2h" class="w" d="M506 185H580"/>
-    </svg>
-    <p class="note" style="margin:10px 0 0">Simplified teaching example. Real controllers add timers, fault inputs and vendor-specific logic.</p>
+  <div class="head"><div class="kicker">Try it</div><h2>Inside a gate controller</h2><p class="lede">A working model of the relay logic behind an entry gate, the kind I troubleshoot at the component level. Send a car through, follow the current, then find the fault.</p></div>
+  <div class="gs" id="relay">
+   <div class="gs-stage" id="gs-stage">
+    <svg id="gs-scene" viewBox="40 30 1020 326" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated entry lane: a car, two buried loops, a kiosk, a photo eye and a barrier gate driven by the ladder logic below."></svg>
+    <div class="gs-chip" id="gs-chip" data-s="Gate down"><i></i><span id="gs-state">Gate down</span></div>
    </div>
-   <div class="io">
-    <div class="gate-ind">
-     <svg viewBox="0 0 84 48" aria-hidden="true"><rect x="4" y="34" width="12" height="12" rx="2" fill="currentColor" opacity=".35"/><g id="mini-arm"><rect x="8" y="38" width="72" height="5" rx="2" fill="#e2232b"/><rect x="24" y="38" width="10" height="5" fill="#fff"/><rect x="46" y="38" width="10" height="5" fill="#fff"/><rect x="68" y="38" width="10" height="5" fill="#fff"/></g><circle cx="10" cy="40" r="3" fill="currentColor"/></svg>
-     <div><b id="gate-state">Gate down</b><small id="cr1-state" class="note" style="display:block">CR1 de-energized</small></div>
+   <div class="gs-bar">
+    <div class="gs-runs" role="group" aria-label="Scenarios"><button class="btn ghost sm" type="button" data-run="normal" aria-pressed="false">Normal entry</button><button class="btn ghost sm" type="button" data-run="tailgate" aria-pressed="false">Tailgater</button><button class="btn ghost sm" type="button" data-run="person" aria-pressed="false">Person under the arm</button><button class="btn ghost sm" type="button" data-run="backout" aria-pressed="false">Car backs out</button></div>
+    <div class="gs-runs"><button class="btn ghost sm" type="button" id="gs-slow" aria-pressed="false">Slow motion</button><button class="btn ghost sm" type="button" id="gs-pause" aria-pressed="false">Pause</button><button class="btn ghost sm" type="button" id="gs-reset">Reset</button></div>
+   </div>
+   <p class="gs-now" id="gs-now" aria-live="polite">The simulator needs JavaScript to run.</p>
+   <div class="gs-panel gs-fault"><div class="gs-ph"><div><h3>Find the fault</h3><p class="gs-intro">I'll break one part of this gate. Use the lane, the ladder and the meter to work out which.</p></div><button class="btn solid sm" type="button" id="gs-fault">Give me a fault</button></div><div class="gs-opts" id="gs-opts"></div><p class="gs-fb" id="gs-fb" aria-live="polite"></p></div>
+   <div class="gs-cols">
+    <div class="gs-side">
+    <div class="gs-panel">
+     <div class="gs-ph"><h3>Ladder diagram</h3><span class="note">Select any contact or coil to meter it</span></div>
+     <div><svg id="gs-ladder" role="group" aria-label="Ladder diagram. Use the arrow keys to move between contacts and coils."></svg></div>
     </div>
-    <div class="row"><span>Car on arming loop<small>ARM LOOP contact</small></span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Car on arming loop" data-sw="arm"></button></div>
-    <div class="row"><span>Present a valid ticket<small>VEND pulse from the kiosk</small></span><button class="btn ghost sm" type="button" id="vend-btn">Present</button></div>
-    <div class="row"><span>Car on closing loop<small>Holds the gate up; leaving it clears CR1</small></span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Car on closing loop" data-sw="close"></button></div>
-    <div class="row"><span>Obstruction on safety edge<small>Keeps the arm from coming down</small></span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Obstruction on safety edge" data-sw="edge"></button></div>
-    <div class="io-btns"><button class="btn solid sm" type="button" id="relay-demo">Run a car through</button><button class="btn ghost sm" type="button" id="relay-reset">Reset</button></div>
+    <div class="gs-panel"><div class="gs-ph"><h3>Timing</h3><span class="note">Last 14 seconds</span></div><div><svg id="gs-chart" role="img" aria-label="Timing chart of inputs, relays, motor and arm position"></svg></div></div>
+    </div>
+    <div class="gs-side">
+     <div class="gs-panel gs-meter"><div class="gs-ph"><h3>Meter</h3><span class="note" id="gs-m-s"></span></div><b id="gs-m-name"></b><div class="gs-v"><span>Left side<output id="gs-m-l">0 V</output></span><span>Right side<output id="gs-m-r">0 V</output></span></div><p id="gs-m-what"></p></div>
+     <div class="gs-panel"><div class="gs-ph"><h3>Relays</h3></div><div class="gs-bank" id="gs-bank"></div></div>
+     <div class="gs-panel"><div class="gs-ph"><h3>Inputs</h3><button class="btn ghost sm" type="button" id="gs-vend">Present ticket</button></div>
+      <div class="gs-in"><i aria-hidden="true"></i><span>Arming loop<small>LD1 · car at the kiosk</small></span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Arming loop" data-in="LD1"></button></div>
+      <div class="gs-in"><i aria-hidden="true"></i><span>Closing loop<small>LD2 · car past the arm</small></span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Closing loop" data-in="LD2"></button></div>
+      <div class="gs-in"><i aria-hidden="true"></i><span>Block the photo eye<small>PE · drops out when blocked</small></span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Block the photo eye" data-in="PE"></button></div>
+      <div class="gs-in"><i aria-hidden="true"></i><span>Press the safety edge<small>ES · contact with the arm</small></span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Press the safety edge" data-in="ES"></button></div>
+     </div>
+    </div>
    </div>
+   <p class="note">Simplified teaching model. Real operators use vendor-specific controllers, and their entrapment protection has to follow the manufacturer's instructions and UL 325.</p>
   </div>
  </div>
 </section>
 
 <section id="ai">
  <div class="wrap">
-  <div class="head"><div class="kicker">AI and automation</div><h2>How Lumexa answers a missed call</h2><p class="lede">I build with AI the way I work in the field: wire it up, prove it end to end, then fix what breaks. Step through the pipeline.</p></div>
-  <div class="pipe" id="pipeline">
-   <ol aria-label="Pipeline steps"></ol>
-   <div class="pipe-detail" aria-live="polite">
-    <div><h3 id="pipe-title"></h3><p id="pipe-text"></p></div>
-    <div class="pipe-ctl"><button class="btn ghost sm" type="button" id="pipe-prev" aria-label="Previous step">←</button><button class="btn ghost sm" type="button" id="pipe-play" aria-pressed="false">Play</button><button class="btn ghost sm" type="button" id="pipe-next" aria-label="Next step">→</button></div>
-   </div>
-  </div>
+  <div class="head"><div class="kicker">AI and automation</div><h2>How Lumexa answers a missed call</h2><p class="lede">Follow a missed call from the first automatic text to a booked job. Pick a scenario and watch both sides: what the customer sees, and what the shop owner gets.</p></div>
+  <div class="tb" id="pipeline"><p class="note">This demo needs JavaScript to run.</p></div>
   <div class="grid" style="margin-top:20px" id="aiwork"></div>
   <p class="after"><a class="btn soft" href="/work/lumexa/">Read the full Lumexa case study →</a></p>
  </div>
@@ -340,6 +319,7 @@ document.getElementById("timeline").innerHTML=jobs.map(j=>`<li class="${j.b?"":"
 }
 </script>
 <script src="/assets/lane.js" defer></script>
+<script src="/assets/gate-sim.js" defer></script>
 <script src="/assets/relay.js" defer></script>
 <script src="/assets/pipeline.js" defer></script>
 <script src="/assets/build.js" defer></script>

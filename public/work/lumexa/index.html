@@ -39,19 +39,35 @@
 </section>
 <section style="padding-top:0">
  <div class="wrap">
-  <div class="pipe" id="pipeline">
-   <ol aria-label="Pipeline steps"></ol>
-   <div class="pipe-detail" aria-live="polite">
-    <div><h3 id="pipe-title"></h3><p id="pipe-text"></p></div>
-    <div class="pipe-ctl"><button class="btn ghost sm" type="button" id="pipe-prev" aria-label="Previous step">←</button><button class="btn ghost sm" type="button" id="pipe-play" aria-pressed="false">Play</button><button class="btn ghost sm" type="button" id="pipe-next" aria-label="Next step">→</button></div>
-   </div>
-  </div>
+  <div class="tb" id="pipeline"><p class="note">This demo needs JavaScript to run.</p></div>
  </div>
 </section>
 <section style="padding-top:0">
  <div class="wrap prose">
   <h2>The problem</h2>
   <p>HVAC shops miss calls constantly: after hours, while a tech is up on a roof, or when two lines ring at once. A missed caller usually just dials the next company, and in HVAC the shop that answers first usually wins the job. Lumexa's job is to buy the owner time without taking the conversation away from them.</p>
+
+  <h2>What happens when a call is missed</h2>
+  <p>The demo above follows these steps. Two separate systems do the talking, on purpose: a fixed workflow for anything that has to be instant and exact, and an AI only for the open-ended part.</p>
+  <ol class="steps">
+   <li><b>The call is missed</b>Any inbound call marked missed, busy, no answer or voicemail starts the workflow.</li>
+   <li><b>An instant first text</b>A fixed message goes out in the shop's name with opt-out wording. The same workflow tags the contact, opens a lead and texts the owner.</li>
+   <li><b>The AI picks up the replies</b>It waits about 30 seconds so it doesn't feel robotic, then asks one question per text, in one to three short sentences.</li>
+   <li><b>Details become a job record</b>Name, address, the problem in the customer's own words and how urgent it is each map to a field. Anything already filled in isn't asked again.</li>
+   <li><b>The owner takes over</b>One manual reply puts the AI to sleep. It also stops on its own after 15 messages.</li>
+   <li><b>Quiet callers get two nudges</b>One after an hour and one a day later, then it stops.</li>
+  </ol>
+  <h3>What the AI is not allowed to do</h3>
+  <ul>
+   <li>Quote a price, diagnose the problem or promise an arrival time. Those belong to the technician.</li>
+   <li>Collect details before safety. A gas smell, burning smell, sparking or flooding gets "stop using the equipment", 911 if it's dangerous, and the shop's emergency line.</li>
+   <li>Pretend to be a person. If someone asks, it says it's the shop's automated assistant and that a real person will call back.</li>
+   <li>Keep texting someone who said STOP. GoHighLevel enforces that, not the AI.</li>
+  </ul>
+
+  <h2>The backup path on Lumexa's own line</h2>
+  <p>On my own sales line, a second system watches every reply in case the fast bot misses one. The hard part is making sure a customer never gets two answers.</p>
+  <div class="tb" id="backup"></div>
 
   <h2>Architecture</h2>
   <h3>1. The webhook bridge (Cloudflare Worker + KV)</h3>

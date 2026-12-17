@@ -14,13 +14,13 @@ Personal resume website for Samuel Holley — field service technician deliverin
 
 | Path | What it is |
 |---|---|
-| `/` | Home: animated blueprint entry lane, interactive relay-logic gate controller, Lumexa pipeline walkthrough, live "how this site is built" panel |
+| `/` | Home: animated blueprint entry lane, six-rung gate controller simulator with a find-the-fault mode, missed-call text-back demo, live "how this site is built" panel |
 | `/work/parcs-commissioning/` | Case study: commissioning parking access and revenue control systems |
 | `/work/lumexa/` | Case study: AI missed-call text-back pipeline |
 | `/resume/` | Full resume as a printable, ATS-friendly web page |
 | `/404.html` | "Wrong lane" not-found page |
 
-Shared styles live in `public/assets/site.css`; each interactive piece is a small dependency-free script in `public/assets/` (`lane.js`, `relay.js`, `pipeline.js`, `build.js`, `form.js`).
+Shared styles live in `public/assets/site.css`; each interactive piece is a small dependency-free script in `public/assets/` (`lane.js`, `gate-sim.js` (control logic), `relay.js` (its graphics), `pipeline.js`, `build.js`, `form.js`).
 
 ## Deploys
 
